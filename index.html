@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bullying — Entenda, Identifique e Combata</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:   #0d1b2a;
+      --blue:   #1b4f72;
+      --coral:  #e05c5c;
+      --amber:  #f4a261;
+      --teal:   #2a9d8f;
+      --light:  #f5f0eb;
+      --white:  #ffffff;
+      --gray:   #8a8a8a;
+      --card-bg:#1e2d3d;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(13,27,42,.85);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 900; color: var(--coral); letter-spacing: -.5px; }
+    nav a {
+      color: rgba(255,255,255,.7); text-decoration: none; font-size: .85rem;
+      font-weight: 500; margin-left: 1.8rem; letter-spacing: .04em;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--amber); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center;
+      padding: 100px 2rem 4rem;
+      position: relative;
+      background: radial-gradient(ellipse 120% 80% at 50% 0%, #1b4f72 0%, #0d1b2a 65%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block; padding: .35rem 1rem; border: 1px solid var(--coral);
+      color: var(--coral); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+      border-radius: 100px; margin-bottom: 1.5rem;
+      animation: fadeUp .8s ease both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900; line-height: 1.05;
+      max-width: 900px;
+      animation: fadeUp .9s .1s ease both;
+    }
+    .hero h1 span { color: var(--coral); }
+    .hero p {
+      margin-top: 1.5rem; max-width: 600px;
+      font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.7;
+      color: rgba(255,255,255,.65); font-weight: 300;
+      animation: fadeUp 1s .2s ease both;
+    }
+    .hero-btns { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; justify-content: center; animation: fadeUp 1s .3s ease both; }
+    .btn-primary {
+      padding: .85rem 2rem; background: var(--coral); color: #fff;
+      border: none; border-radius: 8px; font-size: .95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 8px 30px rgba(224,92,92,.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(224,92,92,.55); }
+    .btn-outline {
+      padding: .85rem 2rem; background: transparent; color: #fff;
+      border: 1px solid rgba(255,255,255,.3); border-radius: 8px; font-size: .95rem;
+      font-weight: 500; cursor: pointer; text-decoration: none;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-outline:hover { border-color: var(--amber); background: rgba(244,162,97,.08); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: rgba(255,255,255,.35); font-size: .75rem; letter-spacing: .1em;
+      text-transform: uppercase; animation: pulse 2s infinite;
+    }
+    .hero-scroll svg { width: 20px; }
+
+    /* floating shapes */
+    .shape {
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: .15; pointer-events: none;
+    }
+    .shape-1 { width: 500px; height: 500px; background: var(--coral); top: -120px; right: -120px; }
+    .shape-2 { width: 350px; height: 350px; background: var(--teal); bottom: 0; left: -80px; }
+
+    /* ── STATS ── */
+    .stats-bar {
+      background: var(--coral);
+      padding: 2.5rem 2rem;
+      display: flex; justify-content: center; gap: 0; flex-wrap: wrap;
+    }
+    .stat-item {
+      flex: 1 1 200px; text-align: center; padding: 1rem 2rem;
+      border-right: 1px solid rgba(255,255,255,.25);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; line-height: 1; }
+    .stat-label { font-size: .85rem; opacity: .85; margin-top: .3rem; font-weight: 400; }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: .75rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--amber); font-weight: 600; margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; line-height: 1.15; max-width: 700px;
+    }
+    .section-title span { color: var(--coral); }
+    .section-text {
+      margin-top: 1.2rem; max-width: 650px; line-height: 1.8;
+      color: rgba(255,255,255,.65); font-size: 1.05rem; font-weight: 300;
+    }
+
+    /* ── WHAT IS ── */
+    .what-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 4rem;
+    }
+    .what-visual {
+      position: relative; height: 400px; border-radius: 20px; overflow: hidden;
+      background: linear-gradient(135deg, #1b4f72, #0d1b2a);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .what-visual svg { width: 220px; height: 220px; }
+    .what-facts { display: flex; flex-direction: column; gap: 1.5rem; }
+    .fact-item {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding: 1.2rem; background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.07); border-radius: 12px;
+      transition: border-color .2s;
+    }
+    .fact-item:hover { border-color: var(--amber); }
+    .fact-icon {
+      width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+    .fact-item h4 { font-size: 1rem; font-weight: 600; margin-bottom: .3rem; }
+    .fact-item p { font-size: .88rem; color: rgba(255,255,255,.55); line-height: 1.6; }
+
+    /* ── TYPES ── */
+    #tipos { background: #111e2b; }
+    .types-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+    .type-card {
+      background: var(--card-bg); border-radius: 16px; padding: 2rem 1.5rem;
+      border: 1px solid rgba(255,255,255,.06);
+      position: relative; overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .type-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+    .type-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    }
+    .type-card.c1::before { background: var(--coral); }
+    .type-card.c2::before { background: var(--amber); }
+    .type-card.c3::before { background: var(--teal); }
+    .type-card.c4::before { background: #a78bfa; }
+    .type-card.c5::before { background: #fb923c; }
+    .type-emoji { font-size: 2.2rem; margin-bottom: 1rem; }
+    .type-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .6rem; }
+    .type-card p { font-size: .88rem; color: rgba(255,255,255,.55); line-height: 1.65; }
+
+    /* ── EXAMPLES ── */
+    .examples-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+    .example-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px; padding: 1.8rem;
+      position: relative;
+    }
+    .example-card .quote { font-size: 4rem; line-height: 0; color: var(--coral); opacity: .3; font-family: Georgia; position: absolute; top: 1rem; right: 1.5rem; }
+    .example-tag {
+      display: inline-block; font-size: .72rem; letter-spacing: .1em;
+      text-transform: uppercase; padding: .25rem .75rem;
+      border-radius: 100px; margin-bottom: 1rem; font-weight: 600;
+    }
+    .tag-f { background: rgba(224,92,92,.15); color: var(--coral); }
+    .tag-v { background: rgba(244,162,97,.15); color: var(--amber); }
+    .tag-c { background: rgba(42,157,143,.15); color: var(--teal); }
+    .tag-p { background: rgba(167,139,250,.15); color: #a78bfa; }
+    .example-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .6rem; }
+    .example-card p { font-size: .88rem; color: rgba(255,255,255,.55); line-height: 1.65; }
+
+    /* ── SIGNS ── */
+    #sinais { background: #111e2b; }
+    .signs-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; margin-top: 3.5rem; }
+    .signs-group h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1.2rem; color: var(--amber); }
+    .sign-item {
+      display: flex; align-items: center; gap: .9rem; padding: .9rem;
+      border-bottom: 1px solid rgba(255,255,255,.06); font-size: .92rem; color: rgba(255,255,255,.7);
+    }
+    .sign-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); flex-shrink: 0; }
+
+    /* ── IMPACT ── */
+    .impact-row { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 3.5rem; }
+    .impact-card {
+      flex: 1 1 220px; padding: 2rem 1.5rem; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.07);
+      background: linear-gradient(135deg, rgba(30,45,61,.8), rgba(13,27,42,.9));
+    }
+    .impact-icon { font-size: 1.8rem; margin-bottom: .8rem; }
+    .impact-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .4rem; }
+    .impact-card p { font-size: .85rem; color: rgba(255,255,255,.5); line-height: 1.6; }
+
+    /* ── HOW TO HELP ── */
+    #ajuda { background: linear-gradient(135deg, #1b4f72 0%, #0d1b2a 100%); }
+    .help-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 2rem; margin-top: 3.5rem; counter-reset: steps; }
+    .help-step { position: relative; padding: 2rem; background: rgba(255,255,255,.06); border-radius: 14px; }
+    .help-step::before {
+      counter-increment: steps;
+      content: counter(steps, decimal-leading-zero);
+      display: block; font-family: 'Playfair Display', serif;
+      font-size: 2.8rem; font-weight: 900; color: var(--amber); opacity: .25; line-height: 1; margin-bottom: .5rem;
+    }
+    .help-step h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; }
+    .help-step p { font-size: .87rem; color: rgba(255,255,255,.55); line-height: 1.65; }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center; padding: 7rem 2rem;
+      background: var(--coral);
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: 'BASTA'; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+      font-family: 'Playfair Display', serif; font-size: 18vw; font-weight: 900;
+      color: rgba(255,255,255,.07); pointer-events: none; white-space: nowrap;
+    }
+    .cta-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem,5vw,4rem); font-weight: 900; max-width: 700px; margin: 0 auto 1rem; }
+    .cta-section p { max-width: 500px; margin: 0 auto 2.5rem; font-size: 1.1rem; opacity: .85; }
+    .cta-section .btn-primary { background: var(--navy); color: #fff; box-shadow: none; }
+    .cta-section .btn-primary:hover { background: #0d1b2a; }
+
+    /* ── RESOURCES ── */
+    #recursos { background: #111e2b; }
+    .resource-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1.2rem; margin-top: 3rem; }
+    .resource-card {
+      padding: 1.5rem; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.08);
+      display: flex; flex-direction: column; gap: .5rem;
+    }
+    .resource-card .r-icon { font-size: 1.6rem; }
+    .resource-card h4 { font-size: .98rem; font-weight: 700; }
+    .resource-card p { font-size: .83rem; color: rgba(255,255,255,.5); line-height: 1.55; }
+    .resource-card a { font-size: .83rem; color: var(--amber); text-decoration: none; font-weight: 600; margin-top: auto; }
+    .resource-card a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); border-top: 1px solid rgba(255,255,255,.07);
+      padding: 3rem 2rem; text-align: center;
+      color: rgba(255,255,255,.35); font-size: .83rem; line-height: 1.8;
+    }
+    footer strong { color: var(--coral); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: .35; } 50% { opacity: .7; }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .what-grid, .signs-layout { grid-template-columns: 1fr; }
+      .what-visual { height: 250px; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,.2); }
+      .stat-item:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Basta Bullying</div>
+  <nav>
+    <a href="#oque">O que é</a>
+    <a href="#tipos">Tipos</a>
+    <a href="#exemplos">Exemplos</a>
+    <a href="#sinais">Sinais</a>
+    <a href="#ajuda">Como Ajudar</a>
+    <a href="#recursos">Recursos</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="hero-tag">Educação &amp; Prevenção</div>
+  <h1>O bullying <span>machuca</span><br/>mais do que parece</h1>
+  <p>Uma criança ou adolescente que sofre bullying carrega um peso invisível. Juntos podemos identificar, prevenir e combater essa realidade que afeta milhões de jovens brasileiros.</p>
+  <div class="hero-btns">
+    <a href="#oque" class="btn-primary">Entenda o problema</a>
+    <a href="#ajuda" class="btn-outline">Como posso ajudar</a>
+  </div>
+  <div class="hero-scroll">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Role para explorar
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">7 em 10</div>
+    <div class="stat-label">alunos já sofreram ou praticaram bullying</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">57%</div>
+    <div class="stat-label">das vítimas não contam a nenhum adulto</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">20%</div>
+    <div class="stat-label">dos estudantes são vítimas frequentes</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">160 mil</div>
+    <div class="stat-label">crianças faltam à escola diariamente por medo</div>
+  </div>
+</div>
+
+<!-- O QUE É -->
+<section id="oque">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Definição</div>
+      <h2 class="section-title">O que é <span>bullying</span>?</h2>
+      <p class="section-text">Bullying é qualquer comportamento agressivo, intencional e repetitivo que causa sofrimento físico ou psicológico à vítima. Diferente de conflitos comuns, existe um desequilíbrio de poder entre agressor e vítima.</p>
+    </div>
+    <div class="what-grid">
+      <div class="what-visual reveal">
+        <!-- SVG Illustration -->
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background circle -->
+          <circle cx="100" cy="100" r="90" fill="rgba(224,92,92,0.08)" stroke="rgba(224,92,92,0.2)" stroke-width="1"/>
+          <!-- Person 1 (victim - smaller) -->
+          <circle cx="75" cy="75" r="18" fill="#2a9d8f" opacity="0.9"/>
+          <line x1="75" y1="93" x2="75" y2="130" stroke="#2a9d8f" stroke-width="5" stroke-linecap="round"/>
+          <line x1="75" y1="105" x2="58" y2="120" stroke="#2a9d8f" stroke-width="4" stroke-linecap="round"/>
+          <line x1="75" y1="105" x2="92" y2="115" stroke="#2a9d8f" stroke-width="4" stroke-linecap="round"/>
+          <line x1="75" y1="130" x2="63" y2="150" stroke="#2a9d8f" stroke-width="4" stroke-linecap="round"/>
+          <line x1="75" y1="130" x2="87" y2="150" stroke="#2a9d8f" stroke-width="4" stroke-linecap="round"/>
+          <!-- Face - sad -->
+          <circle cx="69" cy="72" r="2.5" fill="white"/>
+          <circle cx="81" cy="72" r="2.5" fill="white"/>
+          <path d="M68 82 Q75 78 82 82" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Person 2 (bully - bigger) -->
+          <circle cx="135" cy="70" r="22" fill="#e05c5c" opacity="0.9"/>
+          <line x1="135" y1="92" x2="135" y2="132" stroke="#e05c5c" stroke-width="6" stroke-linecap="round"/>
+          <line x1="135" y1="108" x2="110" y2="100" stroke="#e05c5c" stroke-width="5" stroke-linecap="round"/>
+          <line x1="135" y1="108" x2="155" y2="118" stroke="#e05c5c" stroke-width="5" stroke-linecap="round"/>
+          <line x1="135" y1="132" x2="120" y2="155" stroke="#e05c5c" stroke-width="5" stroke-linecap="round"/>
+          <line x1="135" y1="132" x2="150" y2="155" stroke="#e05c5c" stroke-width="5" stroke-linecap="round"/>
+          <!-- Face - angry -->
+          <path d="M125 63 L130 68" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <path d="M145 63 L140 68" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="130" cy="70" r="2.5" fill="white"/>
+          <circle cx="141" cy="70" r="2.5" fill="white"/>
+          <path d="M128 80 Q135.5 85 143 80" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Arrow of aggression -->
+          <path d="M115 95 L97 100" stroke="#f4a261" stroke-width="2.5" stroke-dasharray="5,3" stroke-linecap="round"/>
+          <polygon points="97,100 103,95 102,104" fill="#f4a261"/>
+          <!-- Tears on victim -->
+          <ellipse cx="71" cy="88" rx="2" ry="3" fill="#a0d8ef" opacity="0.8"/>
+          <ellipse cx="79" cy="90" rx="1.5" ry="2.5" fill="#a0d8ef" opacity="0.6"/>
+          <!-- Broken heart -->
+          <text x="95" y="175" font-size="18" text-anchor="middle" fill="rgba(224,92,92,0.6)">💔</text>
+        </svg>
+      </div>
+      <div class="what-facts">
+        <div class="fact-item reveal">
+          <div class="fact-icon" style="background:rgba(224,92,92,.15)">⚡</div>
+          <div>
+            <h4>Intencional</h4>
+            <p>O agressor age de propósito, com o objetivo claro de causar dor, humilhação ou constrangimento à vítima.</p>
+          </div>
+        </div>
+        <div class="fact-item reveal">
+          <div class="fact-icon" style="background:rgba(244,162,97,.15)">🔁</div>
+          <div>
+            <h4>Repetitivo</h4>
+            <p>Não é um episódio isolado. O bullying ocorre de forma contínua, em várias ocasiões ao longo do tempo.</p>
+          </div>
+        </div>
+        <div class="fact-item reveal">
+          <div class="fact-icon" style="background:rgba(42,157,143,.15)">⚖️</div>
+          <div>
+            <h4>Desequilíbrio de poder</h4>
+            <p>O agressor se sente mais forte, popular ou poderoso que a vítima, explorando essa diferença de poder.</p>
+          </div>
+        </div>
+        <div class="fact-item reveal">
+          <div class="fact-icon" style="background:rgba(167,139,250,.15)">🌐</div>
+          <div>
+            <h4>Pode ocorrer em qualquer lugar</h4>
+            <p>Na escola, na rua, em ambientes virtuais — o bullying não tem fronteiras físicas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOS -->
+<section id="tipos">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Classificação</div>
+      <h2 class="section-title">Tipos de <span>bullying</span></h2>
+      <p class="section-text">O bullying se manifesta de diversas formas. Conhecer cada tipo é fundamental para identificar e combater essa prática.</p>
+    </div>
+    <div class="types-grid">
+      <div class="type-card c1 reveal">
+        <div class="type-emoji">👊</div>
+        <h3>Bullying Físico</h3>
+        <p>Agressões corporais como socos, pontapés, empurrões, beliscões, além de danos a pertences da vítima como rasgar material escolar ou roubar objetos.</p>
+      </div>
+      <div class="type-card c2 reveal">
+        <div class="type-emoji">💬</div>
+        <h3>Bullying Verbal</h3>
+        <p>Ofensas, apelidos pejorativos, humilhações e insultos proferidos diretamente ou na frente de outros para causar vergonha e constrangimento.</p>
+      </div>
+      <div class="type-card c3 reveal">
+        <div class="type-emoji">🚫</div>
+        <h3>Bullying Social</h3>
+        <p>Exclusão deliberada de grupos, espalhar rumores, manipular relacionamentos para isolar a vítima socialmente e danificar sua reputação.</p>
+      </div>
+      <div class="type-card c4 reveal">
+        <div class="type-emoji">📱</div>
+        <h3>Cyberbullying</h3>
+        <p>Agressão virtual por mensagens, redes sociais, fóruns e aplicativos. Pode ocorrer 24h por dia e atingir um número enorme de pessoas rapidamente.</p>
+      </div>
+      <div class="type-card c5 reveal">
+        <div class="type-emoji">👀</div>
+        <h3>Bullying Psicológico</h3>
+        <p>Intimidação, ameaças, olhares aterrorizantes, gestos ofensivos e manipulação emocional que destroem a autoestima da vítima.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXEMPLOS -->
+<section id="exemplos">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Situações Reais</div>
+      <h2 class="section-title"><span>Exemplos</span> do cotidiano</h2>
+      <p class="section-text">Reconhecer situações concretas ajuda a identificar o bullying antes que o dano se torne irreparável.</p>
+    </div>
+    <div class="examples-grid">
+      <div class="example-card reveal">
+        <div class="quote">"</div>
+        <span class="example-tag tag-f">Físico</span>
+        <h4>Na hora do intervalo</h4>
+        <p>Um grupo de alunos bate regularmente na mochila de um colega, esconde seus pertences e o empurra nos corredores. A vítima passa a evitar o recreio com medo de novas agressões.</p>
+      </div>
+      <div class="example-card reveal">
+        <div class="quote">"</div>
+        <span class="example-tag tag-v">Verbal</span>
+        <h4>Apelidos e humilhações</h4>
+        <p>Uma menina com sobrepeso é chamada por apelidos pejorativos todos os dias na sala de aula. Os colegas riem e a situação se repete há meses, causando tristeza profunda.</p>
+      </div>
+      <div class="example-card reveal">
+        <div class="quote">"</div>
+        <span class="example-tag tag-c">Cyberbullying</span>
+        <h4>Exposição nas redes</h4>
+        <p>Uma foto constrangedora de um adolescente é compartilhada em grupos de WhatsApp e postada em perfis do Instagram com comentários cruéis, chegando a pessoas de várias escolas.</p>
+      </div>
+      <div class="example-card reveal">
+        <div class="quote">"</div>
+        <span class="example-tag tag-p">Social</span>
+        <h4>A exclusão silenciosa</h4>
+        <p>Um aluno novo na escola é deliberadamente excluído de todos os grupos de trabalho e brincadeiras. Quando tenta se aproximar, o grupo se afasta ou finge que ele não existe.</p>
+      </div>
+      <div class="example-card reveal">
+        <div class="quote">"</div>
+        <span class="example-tag tag-f">Psicológico</span>
+        <h4>Ameaças constantes</h4>
+        <p>"Se você contar, vai se arrepender." Essa frase é repetida por um colega mais velho que ameaça a vítima na saída da escola, fazendo-a viver com medo constante.</p>
+      </div>
+      <div class="example-card reveal">
+        <div class="quote">"</div>
+        <span class="example-tag tag-v">Verbal + Social</span>
+        <h4>Difamação organizada</h4>
+        <p>Um grupo cria boatos falsos sobre uma colega, espalhando mentiras sobre sua vida pessoal para que ela seja mal vista por toda a escola e perca seus amigos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SINAIS -->
+<section id="sinais">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Identificação</div>
+      <h2 class="section-title">Como <span>identificar</span> uma vítima</h2>
+      <p class="section-text">Muitas vítimas não pedem ajuda por vergonha ou medo. Esteja atento a esses sinais.</p>
+    </div>
+    <div class="signs-layout">
+      <div class="signs-group reveal">
+        <h3>⚠️ Sinais Comportamentais</h3>
+        <div class="sign-item"><span class="sign-dot"></span>Reluta em ir à escola ou atividades</div>
+        <div class="sign-item"><span class="sign-dot"></span>Muda o caminho que costumava usar</div>
+        <div class="sign-item"><span class="sign-dot"></span>Perde amigos e evita situações sociais</div>
+        <div class="sign-item"><span class="sign-dot"></span>Regressão a comportamentos infantis</div>
+        <div class="sign-item"><span class="sign-dot"></span>Age de forma agressiva em casa</div>
+        <div class="sign-item"><span class="sign-dot"></span>Fica muito tempo no quarto e isolado</div>
+      </div>
+      <div class="signs-group reveal">
+        <h3>😟 Sinais Emocionais e Físicos</h3>
+        <div class="sign-item"><span class="sign-dot"></span>Distúrbios de sono (pesadelos, insônia)</div>
+        <div class="sign-item"><span class="sign-dot"></span>Queixas frequentes de dores de cabeça e barriga</div>
+        <div class="sign-item"><span class="sign-dot"></span>Queda repentina no rendimento escolar</div>
+        <div class="sign-item"><span class="sign-dot"></span>Chora sem conseguir explicar o motivo</div>
+        <div class="sign-item"><span class="sign-dot"></span>Machucados, roupas rasgadas ou pertences danificados</div>
+        <div class="sign-item"><span class="sign-dot"></span>Demonstra baixa autoestima e fala de forma negativa sobre si</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<section id="impacto">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Consequências</div>
+      <h2 class="section-title">O impacto <span>real</span> na vida das pessoas</h2>
+      <p class="section-text">As consequências do bullying vão muito além das agressões em si e podem durar anos ou décadas.</p>
+    </div>
+    <div class="impact-row">
+      <div class="impact-card reveal">
+        <div class="impact-icon">🧠</div>
+        <h4>Saúde Mental</h4>
+        <p>Ansiedade, depressão, fobia social e transtorno pós-traumático são consequências frequentes nas vítimas.</p>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">📚</div>
+        <h4>Desempenho Escolar</h4>
+        <p>Dificuldade de concentração, queda nas notas e alto índice de abandono escolar entre vítimas de bullying.</p>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">🤝</div>
+        <h4>Relacionamentos</h4>
+        <p>Dificuldade de confiar em pessoas e de formar vínculos saudáveis ao longo de toda a vida adulta.</p>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">💼</div>
+        <h4>Vida Profissional</h4>
+        <p>Insegurança, baixa autoestima e dificuldade de lidar com ambientes de trabalho comprometendo a carreira.</p>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">❤️</div>
+        <h4>Saúde Física</h4>
+        <p>Problemas gastrointestinais, dores crônicas e comprometimento do sistema imunológico relacionados ao estresse.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO AJUDAR -->
+<section id="ajuda">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Ação</div>
+      <h2 class="section-title">Como você pode <span>ajudar</span></h2>
+      <p class="section-text">Seja você pai, mãe, professor, colega ou alguém que presenciou uma situação — há sempre algo a fazer.</p>
+    </div>
+    <div class="help-steps">
+      <div class="help-step reveal">
+        <h4>Ouça sem julgamentos</h4>
+        <p>Crie um ambiente seguro. Escute com atenção, sem minimizar o que a criança sente ou culpá-la pelo ocorrido.</p>
+      </div>
+      <div class="help-step reveal">
+        <h4>Acredite na vítima</h4>
+        <p>Não questione se "é exagero". Valide os sentimentos e reforce que o bullying não é culpa dela.</p>
+      </div>
+      <div class="help-step reveal">
+        <h4>Documente as situações</h4>
+        <p>Registre datas, horários, descrições das agressões e guarde evidências (prints, fotos de machucados) se houver.</p>
+      </div>
+      <div class="help-step reveal">
+        <h4>Comunique a escola</h4>
+        <p>Busque a direção, coordenação ou professores. A escola tem responsabilidade legal de agir e proteger o aluno.</p>
+      </div>
+      <div class="help-step reveal">
+        <h4>Busque apoio profissional</h4>
+        <p>Psicólogos e conselheiros podem ajudar tanto a vítima quanto o agressor a trabalhar as causas e consequências.</p>
+      </div>
+      <div class="help-step reveal">
+        <h4>Se necessário, acione as autoridades</h4>
+        <p>Em casos graves, registre boletim de ocorrência. O bullying é crime no Brasil (Lei 13.663/2018).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Você pode fazer a diferença agora</h2>
+  <p>Se você está sofrendo bullying ou conhece alguém que está, não fique em silêncio. Peça ajuda. Fale. Denuncie.</p>
+  <a href="#recursos" class="btn-primary">Ver canais de ajuda</a>
+</div>
+
+<!-- RECURSOS -->
+<section id="recursos">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Suporte</div>
+      <h2 class="section-title">Canais de <span>ajuda</span> e recursos</h2>
+      <p class="section-text">Você não precisa enfrentar isso sozinho. Há canais de ajuda disponíveis no Brasil.</p>
+    </div>
+    <div class="resource-cards">
+      <div class="resource-card reveal" style="border-color:rgba(224,92,92,.3)">
+        <div class="r-icon">📞</div>
+        <h4>CVV — Centro de Valorização da Vida</h4>
+        <p>Atendimento emocional gratuito 24 horas por telefone, chat e e-mail para pessoas em sofrimento.</p>
+        <a href="https://www.cvv.org.br" target="_blank">cvv.org.br → Ligue 188</a>
+      </div>
+      <div class="resource-card reveal" style="border-color:rgba(244,162,97,.3)">
+        <div class="r-icon">🛡️</div>
+        <h4>Disque 100</h4>
+        <p>Canal do governo federal para denúncias de violações de direitos humanos, incluindo bullying escolar.</p>
+        <a href="https://www.gov.br/mdh" target="_blank">Ligue 100 — Gratuito</a>
+      </div>
+      <div class="resource-card reveal" style="border-color:rgba(42,157,143,.3)">
+        <div class="r-icon">🏫</div>
+        <h4>Programa Escola que Protege</h4>
+        <p>Iniciativa do MEC com materiais e orientações para escolas combaterem o bullying institucionalmente.</p>
+        <a href="https://www.gov.br/mec" target="_blank">Saiba mais no MEC →</a>
+      </div>
+      <div class="resource-card reveal" style="border-color:rgba(167,139,250,.3)">
+        <div class="r-icon">💻</div>
+        <h4>SaferNet Brasil</h4>
+        <p>Central de denúncias de crimes e violações de direitos humanos na internet, incluindo cyberbullying.</p>
+        <a href="https://www.safernet.org.br" target="_blank">safernet.org.br →</a>
+      </div>
+      <div class="resource-card reveal" style="border-color:rgba(251,146,60,.3)">
+        <div class="r-icon">⚖️</div>
+        <h4>Lei Antibullying (13.663/2018)</h4>
+        <p>A lei brasileira que obriga escolas a adotarem medidas de prevenção e combate ao bullying e à intimidação.</p>
+        <a href="https://www.planalto.gov.br" target="_blank">Consulte a legislação →</a>
+      </div>
+      <div class="resource-card reveal" style="border-color:rgba(255,255,255,.15)">
+        <div class="r-icon">🧩</div>
+        <h4>Conselho Tutelar</h4>
+        <p>O Conselho Tutelar pode ser acionado em casos de bullying grave envolvendo crianças e adolescentes.</p>
+        <a href="https://www.gov.br/mdh" target="_blank">Encontre o seu município →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Basta Bullying</strong> — Site educativo sobre prevenção e combate ao bullying<br/>
+  As informações apresentadas têm caráter educativo. Em situações de emergência, ligue <strong>188</strong> (CVV) ou <strong>190</strong> (Polícia).<br/>
+  <small style="opacity:.5">Desenvolvido com propósito social • Brasil 2025</small>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Animated counter
+  function animateCount(el, target, suffix) {
+    let start = 0; const dur = 1800;
+    const step = timestamp => {
+      if (!start) start = timestamp;
+      const p = Math.min((timestamp - start) / dur, 1);
+      el.textContent = Math.floor(p * target).toLocaleString('pt-BR') + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const statsBar = document.querySelector('.stats-bar');
+  const statsObs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      animateCount(document.querySelectorAll('.stat-num')[2], 20, '%');
+      animateCount(document.querySelectorAll('.stat-num')[3], 160000, '');
+      statsObs.disconnect();
+    }
+  }, { threshold: .5 });
+  statsObs.observe(statsBar);
+
+  // Smooth active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let curr = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) curr = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + curr ? 'var(--amber)' : '';
+    });
+  });
+</script>
+</body>
+</html>
